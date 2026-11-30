@@ -26,7 +26,7 @@
   "@graph": [
     { "@type": "PhotographyBusiness", "name": "오늘의 기록 해운대 본점", "url": "https://recorded-today-sample.lgt3232.workers.dev/", "image": "https://recorded-today-sample.lgt3232.workers.dev/og-recorded.jpg", "telephone": "+82-507-1329-1825",
       "address": { "@type": "PostalAddress", "streetAddress": "구남로 5 화이트듀빌딩 5층", "addressLocality": "해운대구", "addressRegion": "부산광역시", "addressCountry": "KR" },
-      "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "20:00" } ],
+      "openingHoursSpecification": [ { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "12:20" }, { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "13:20", "closes": "20:00" } ],
       "sameAs": ["https://www.instagram.com/recorded_today/", "https://recorded-today.com"] },
     { "@type": "PhotographyBusiness", "name": "오늘의 기록 서면점", "url": "https://recorded-today-sample.lgt3232.workers.dev/", "image": "https://recorded-today-sample.lgt3232.workers.dev/og-recorded.jpg", "telephone": "+82-507-1461-7911",
       "address": { "@type": "PostalAddress", "streetAddress": "전포대로186번길 19 1층", "addressLocality": "부산진구", "addressRegion": "부산광역시", "addressCountry": "KR" },
@@ -42,8 +42,7 @@
 :root{
   --white:#FFFFFF;      /* 카드 · 사진 액자 */
   --bg:#F6F6F7;         /* 페이지 바탕 = 사진 속 스튜디오 배경 회백색(v0.3) */
-  --pink:#F3DADC;       /* 버튼 · 선택 · 배지 · 도장 바탕 = 인스타 하이라이트 핑크 한 단계 진하게 (글자는 모브 4.8:1) */
-  --pink-2:#EBC9CC;     /* 핑크 버튼 hover */
+  --pink:#F3DADC;       /* 배지 · 시그니처 카드 바깥 띠 · 제휴 「오늘의 기록」 칸만(버튼 X · v0.3.1) · 글자는 모브 4.8:1 */
   --blush:#EEEDEF;      /* 띠 섹션 · 한 단계 진한 회백색 */
   --line:#E2E0E3;
   --red:#7E5457;        /* 더스티 모브 브라운 · 버튼 · 라벨 · 가격 (바탕 5.7:1 · 띠 5.1:1 · 흰 6.4:1) */
@@ -190,6 +189,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .q{ display:grid; gap:10px; }
 .opt{ min-height:56px; padding:12px 18px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); font:inherit; font-weight:500; text-align:left; color:var(--ink); cursor:pointer; transition:border-color .2s ease, background .2s ease; }
 .opt[aria-pressed="true"]{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); color:var(--red); font-weight:600; }
+@media (hover:hover){ .opt[aria-pressed="true"]:hover{ border-color:var(--red); } }
 @media (hover:hover){ .opt:hover{ border-color:var(--rose); } }
 .answers{ display:grid; gap:12px; }
 .ans{ padding:26px 24px; border:1px solid var(--red); border-radius:var(--r); background:var(--white); }
@@ -198,6 +198,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .js .answers.empty::before{ content:"왼쪽에서 하나를 골라 보세요."; display:block; padding:26px 24px; border:1px dashed var(--line); border-radius:var(--r); color:var(--soft); }
 @media (max-width:899.98px){ .js .answers.empty::before{ content:"위에서 하나를 골라 보세요."; } }
 .ans-k{ font-family:var(--sans); font-weight:600; font-size:.8rem; letter-spacing:.08em; color:var(--red); }
+.ans p.ans-k{ margin-top:0; font-size:.8rem; }  /* 카드 공통 .ans p보다 강하게(R-64) */
 .ans h3{ margin-top:6px; font-weight:700; font-size:1.2rem; }
 .ans h3 b{ margin-left:6px; color:var(--red); font-weight:600; }
 .ans p{ margin-top:8px; font-size:.94rem; }
@@ -241,7 +242,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 
 /* 모바일 하단 바 */
 .quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
-.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.86rem; color:var(--red); background:transparent; }
+.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:500; font-size:.86rem; color:var(--red); background:transparent; }
 .quick a.fill{ background:transparent; color:var(--red); font-weight:600; }
 @media (min-width:900px){ .quick{ display:none; } }
 
@@ -257,7 +258,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="오늘의 기록 처음으로"><img src="rt-logo.svg" alt="오늘의 기록." width="236" height="80" /><small>recorded today</small></a>
+    <a class="brand" href="#top" aria-label="오늘의 기록 recorded today 처음으로"><img src="rt-logo.svg" alt="오늘의 기록." width="236" height="80" /><small>recorded today</small></a>
     <nav class="nav" aria-label="주요 메뉴"><a href="#find">FIND</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">VISIT</a></nav>
     <a class="btn fill" href="#locations">지점 선택 · 예약</a>
   </div>
@@ -268,9 +269,9 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
   <section class="hero">
     <div class="wrap">
       <div class="hero-txt reveal">
-        <div class="stamp" aria-label="오늘 날짜 기록">
+        <div class="stamp" role="group" aria-label="오늘 날짜 기록">
           <span class="stamp-top">Recorded today</span>
-          <span class="stamp-date"><span class="k">Date.</span> <time id="today" datetime="">Today</time></span>
+          <span class="stamp-date"><span class="k">Date.</span> <time id="today">Today</time></span>
         </div>
         <p class="label">해운대 본점 · 서면점</p>
         <h1>소중한 순간,<br />저희와 함께 기록해보세요.</h1>
@@ -280,10 +281,10 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
           <a class="btn" href="#locations">지점 선택 · 예약</a>
         </div>
       </div>
-      <div class="stack reveal" aria-label="오늘의 기록에서 촬영한 사진">
-        <figure class="c1"><img src="rt-h2.webp" alt="자연스러운 표정의 프로필 사진" width="560" height="700" fetchpriority="high" /></figure>
+      <div class="stack reveal" role="group" aria-label="오늘의 기록에서 촬영한 사진">
+        <figure class="c1"><img src="rt-h2.webp" alt="자연스러운 표정의 프로필 사진" width="560" height="700" /></figure>
         <figure class="c2"><img src="rt-h3.webp" alt="화사한 색감의 증명사진" width="560" height="700" /></figure>
-        <figure class="c3"><img src="rt-h1.webp" alt="밝은 배경에서 촬영한 프로필 사진" width="560" height="700" /></figure>
+        <figure class="c3"><img src="rt-h1.webp" alt="밝은 배경에서 촬영한 프로필 사진" width="560" height="700" fetchpriority="high" /></figure>
       </div>
     </div>
   </section>
@@ -524,11 +525,11 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
   </div>
 </footer>
 
-<div class="quick" aria-label="빠른 예약">
+<nav class="quick" aria-label="빠른 예약">
   <a class="fill" href="https://recorded-today.com/index" target="_blank" rel="noopener">해운대 예약</a>
   <a class="fill" href="https://recordedtoday-s.imweb.me/index" target="_blank" rel="noopener">서면 예약</a>
   <a href="https://pf.kakao.com/_xbVDjG" target="_blank" rel="noopener">카톡 문의</a>
-</div>
+</nav>
 
 <script>
 (function(){

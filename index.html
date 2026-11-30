@@ -37,7 +37,7 @@
 </script>
 <style>
 @font-face{ font-family:"RT Script"; font-weight:400; font-display:swap; src:url("rt-allura-v02.woff2") format("woff2"); }
-@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v03.woff2") format("woff2"); }
+@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v04.woff2") format("woff2"); }
 
 :root{
   --white:#FFFFFF;      /* 카드 · 사진 액자 */
@@ -181,7 +181,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .partner .mini{ margin-top:16px; }
 
 /* 기록 번호 라벨 */
-.rec{ display:block; margin-bottom:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; letter-spacing:0; color:#B07F83; text-transform:none; }
+.rec{ display:block; margin-bottom:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; letter-spacing:0; color:var(--red); text-transform:none; }
 /* 선택 도우미 */
 .finder{ display:grid; gap:22px; }
 @media (min-width:900px){ .finder{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px; align-items:start; } }
@@ -195,7 +195,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .js .ans.show{ display:block; }
 .js .answers.empty::before{ content:"왼쪽에서 하나를 골라 보세요."; display:block; padding:26px 24px; border:1px dashed var(--line); border-radius:var(--r); color:var(--soft); }
 @media (max-width:899.98px){ .js .answers.empty::before{ content:"위에서 하나를 골라 보세요."; } }
-.ans-k{ font-family:var(--script); font-size:1.4rem; line-height:1; color:var(--rose); }
+.ans-k{ font-family:var(--sans); font-weight:600; font-size:.8rem; letter-spacing:.08em; color:var(--red); }
 .ans h3{ margin-top:6px; font-weight:700; font-size:1.2rem; }
 .ans h3 b{ margin-left:6px; color:var(--red); font-weight:600; }
 .ans p{ margin-top:8px; font-size:.94rem; }
@@ -213,7 +213,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 /* 지점 */
 .branches{ display:grid; gap:24px; }
 @media (min-width:960px){ .branches{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } }
-.branch{ border:1px solid var(--line); border-radius:var(--r); background:var(--white); overflow:hidden; }
+.branch{ display:flex; flex-direction:column; border:1px solid var(--line); border-radius:var(--r); background:var(--white); overflow:hidden; }
 .branch .in-pad{ padding:28px 26px; }
 .branch h3{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-weight:700; font-size:1.35rem; }
 .branch h3 small{ font-family:var(--script); font-weight:400; font-size:1.5rem; color:var(--red); }
@@ -224,7 +224,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .info dd small{ display:block; margin-top:2px; font-size:.86rem; line-height:1.65; color:var(--soft); }
 .branch .cta{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:20px; }
 .branch .cta .btn{ min-height:48px; padding:0 8px; font-size:.88rem; }
-.map{ display:block; width:100%; height:260px; border:0; background:var(--blush); }
+.map{ display:block; width:100%; height:260px; margin-top:auto; border:0; background:var(--blush); }
 
 /* 푸터 */
 .foot{ background:#3A3132; color:#EDE4E2; text-align:center; padding:60px 0 calc(110px + env(safe-area-inset-bottom)); font-size:.88rem; }
@@ -256,7 +256,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="오늘의 기록 처음으로"><img src="rt-logo.svg" alt="오늘의 기록." width="236" height="80" /><small>recorded today</small></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="#find">FIND</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">LOCATIONS</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#find">FIND</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">VISIT</a></nav>
     <a class="btn fill" href="#locations">지점 선택 · 예약</a>
   </div>
   <nav class="snav" aria-label="섹션 바로가기"><a href="#find">FIND</a><a href="#id">ID</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">VISIT</a></nav>
@@ -312,9 +312,9 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         <div class="answers" aria-live="polite">
           <article class="ans" id="r-std"><p class="ans-k">추천</p><h3>스탠다드 증명사진 <b>30,000원</b></h3><p>예약 없이 방문 가능하며, 1:1보정이 불가합니다. (작가 임의 보정)</p><p class="warn">스탠다드 증명사진(30,000원)은 예약 없이 방문해주셔야 합니다. 예약 후 방문하실 경우, 자동으로 시그니처 증명사진(50,000원)으로 작업되며, 현장에서 상품 변경 및 취소는 불가능한 점 안내드립니다.</p><p class="where">해운대 본점: 예약없이 방문 · 서면점: 방문 전 전화 or 카카오톡 문의</p><a class="more" href="#id">증명사진 자세히</a></article>
           <article class="ans" id="r-sig"><p class="ans-k">추천</p><h3>시그니처 증명사진 <b>50,000원</b></h3><p>작가와 함께 1:1보정이 들어간 증명사진.</p><p class="where">100% 예약제 · 두 지점 모두 · 보정 끝나는 즉시 결과물 제공</p><a class="more" href="#id">증명사진 자세히</a></article>
-          <article class="ans" id="r-pro"><p class="ans-k">추천</p><h3>프로필 <b>60,000원</b></h3><p>정면이 아닌, 포즈가 들어간 전문적 사진.</p><p class="where">두 지점 모두 · 구성품은 시그니처와 동일.</p><a class="more" href="#profile">프로필 자세히</a></article>
+          <article class="ans" id="r-pro"><p class="ans-k">추천</p><h3>프로필 <b>60,000원</b></h3><p>정면이 아닌, 포즈가 들어간 전문적 사진.</p><p class="where">두 지점 모두 · 5inch X 7inch 베이직 · 시그니처 포스터 제공</p><a class="more" href="#profile">프로필 자세히</a></article>
           <article class="ans" id="r-pet"><p class="ans-k">추천</p><h3>반려동물 촬영 <b>50,000원</b></h3><p>세상에서 하나뿐인 소중한 반려동물 사진.</p><p class="where">해운대 본점 · 1컷 셀렉 제공 · A컷 나올때까지 촬영</p><a class="more" href="#profile">반려동물 촬영 자세히</a></article>
-          <article class="ans" id="r-grp"><p class="ans-k">추천</p><h3>단체 · 셀프 촬영</h3><p>작가가 촬영해주는 2인 이상의 단체사진, 또는 화면을 보고 리모컨으로 직접 촬영하는 셀프 사진.</p><p class="where">2인이상 커플 사진 촬영 ► 1타임 예약 · 단체사진은 당일 수령이 불가합니다. (약 일주일 소요)</p><a class="more" href="#price">지점별 가격 보기</a></article>
+          <article class="ans" id="r-grp"><p class="ans-k">추천</p><h3>단체 · 셀프 촬영</h3><p>작가가 촬영해주는 2인 이상의 단체사진, 또는 화면을 보고 리모컨으로 직접 촬영하는 셀프 사진.</p><p class="where">2인이상 커플 사진 촬영 ► 1타임 예약 · 단체사진은 당일 수령이 불가합니다. (약 일주일 소요)</p><p class="where">[ 셀프 사진은 당일 수령을 원하시면 1:1보정을 추가해 주셔야 합니다! ]</p><a class="more" href="#price">지점별 가격 보기</a></article>
         </div>
       </div>
     </div>
@@ -391,7 +391,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         <div class="card bare">
           <div class="top-line"><h3>반려동물 촬영<small>Animal photo</small></h3><span class="price">50,000원</span></div>
           <p class="desc">세상에서 하나뿐인 소중한 <span class="nw">반려동물 사진.</span></p>
-          <ul><li>출력물: 증명사진 사이즈 8장, 포토카드 2장, 5x7인치 <span class="nw">포스터 1장</span></li><li>1컷 셀렉 제공 · A컷 나올때까지 촬영</li></ul>
+          <ul><li>출력물: 증명사진 사이즈 8장, 포토카드 2장, 5x7인치 <span class="nw">포스터 1장</span></li><li>파일: 증명사이즈, 시그니처 파일, 5x7인치 <span class="nw">사이즈 제공</span></li><li>1컷 셀렉 제공 · A컷 나올때까지 촬영</li></ul>
           <span class="badge">해운대 본점</span>
         </div>
       </article>
@@ -406,15 +406,15 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
           <thead><tr><th scope="col">촬영</th><th scope="col" class="num">해운대 본점</th><th scope="col" class="num">서면점</th></tr></thead>
           <tbody>
             <tr><th scope="row">스탠다드 증명사진</th><td class="num">30,000원</td><td class="num">30,000원</td></tr>
-            <tr><th scope="row">시그니처 증명사진 (1:1 보정)</th><td class="num">50,000원</td><td class="num">50,000원</td></tr>
-            <tr><th scope="row">프로필 1 · 프로필 2</th><td class="num">60,000원</td><td class="num">60,000원</td></tr>
+            <tr><th scope="row">시그니처 증명사진 <span class="nw">(1:1 보정)</span></th><td class="num">50,000원</td><td class="num">50,000원</td></tr>
+            <tr><th scope="row"><span class="nw">프로필 1</span> · <span class="nw">프로필 2</span></th><td class="num">60,000원</td><td class="num">60,000원</td></tr>
             <tr><th scope="row">반려동물 촬영</th><td class="num">50,000원</td><td class="num na">—</td></tr>
-            <tr><th scope="row">단체 촬영</th><td class="num na">홈페이지 가격안내 참조</td><td class="num">25,000원 <small>1인당 · 1컷 추가당 1인당 5,000원</small></td></tr>
-            <tr><th scope="row">셀프 촬영</th><td class="num na">홈페이지 가격안내 참조</td><td class="num">40,000원 <small>2인 기준 · <span class="nw">촬영 15분 · 셀렉 10분</span></small></td></tr>
+            <tr><th scope="row">단체 촬영</th><td class="num na"><a href="https://pf.kakao.com/_xbVDjG" target="_blank" rel="noopener">카톡 문의</a></td><td class="num">25,000원 <small>1인당 · 1컷 추가당 <span class="nw">1인당 5,000원</span></small></td></tr>
+            <tr><th scope="row">셀프 촬영</th><td class="num na"><a href="https://pf.kakao.com/_xbVDjG" target="_blank" rel="noopener">카톡 문의</a></td><td class="num">40,000원 <small>2인 기준 · <span class="nw">촬영 15분 · 셀렉 10분</span></small></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="price-note reveal">각 지점 네이버 플레이스 · 홈페이지 가격안내 기준이에요. 셀프 촬영은 <a href="https://www.instagram.com/self_recorded_today/" target="_blank" rel="noopener">@self_recorded_today</a>에서도 <span class="nw">볼 수 있어요.</span></p>
+      <p class="price-note reveal">각 지점 네이버 플레이스와 가격안내 기준이에요. 셀프 촬영은 <a href="https://www.instagram.com/self_recorded_today/" target="_blank" rel="noopener">@self_recorded_today</a>에서도 <span class="nw">볼 수 있어요.</span></p>
       <div class="extras">
         <div class="reveal">
           <h3>기타 추가 사항<small>Option</small></h3>
@@ -443,8 +443,8 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         <h3>Makeup Partners</h3>
         <p class="ptxt">제휴 메이크업샵에서 메이크업을 받은 후 '오늘의 기록'에서 사진 촬영 시 아래와 같은 혜택을 받으실 수 있습니다.</p>
         <div class="pgrid">
-          <div><b>더 포엠</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 가격 참조 또는 <span class="nw">더 포엠으로 문의)</span></small></div>
-          <div><b>가희 메이크업</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 가격 참조 또는 <span class="nw">'가희 메이크업'으로 문의)</span></small></div>
+          <div><b>더 포엠</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 <span class="nw">더 포엠으로 문의)</span></small></div>
+          <div><b>가희 메이크업</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 <span class="nw">'가희 메이크업'으로 문의)</span></small></div>
           <div class="ours"><b>오늘의 기록</b><span>증명 사이즈 추가 출력 or 키링 증정</span></div>
         </div>
         <p class="mini">* 위 협찬 혜택은 예약 후 방문해주신 고객님만 적용 가능합니다.</p>
@@ -468,7 +468,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 
   <section class="sec alt" id="locations" aria-labelledby="loc-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k"><span class="rec">Record 07</span>지점 · 오시는 길</p><h2 id="loc-h" class="h2">Locations</h2></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 07</span>지점 · 오시는 길</p><h2 id="loc-h" class="h2">Visit</h2></div>
       <div class="branches">
         <article class="branch reveal">
           <div class="in-pad">
@@ -477,7 +477,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
               <div><dt>주소</dt><dd>부산 해운대구 구남로 5 <span class="nw">화이트듀빌딩 5층</span><small>해운대역 3번출구로 나오시면 바로 보이는 해성약국 바로 옆 화이트듀 빌딩 5층입니다!! 1층 고더커피 옆 입구로 들어오셔서 엘리베이터 이용바랍니다.</small></dd></div>
               <div><dt>시간</dt><dd>매일 11:00 - 20:00<small>12:20 - 13:20 휴게시간</small></dd></div>
               <div><dt>주차</dt><dd>현대주차장: 해운대구 구남로18번길 8<small>[ 50,000원 이상 결제 시 주차지원이되며, 최대 1시간 지원가능합니다]</small></dd></div>
-              <div><dt>예약</dt><dd>홈페이지로 예약 필수!<small>스탠다드만 예약없이 방문 · 예약이 안될경우 카톡채널문의</small></dd></div>
+              <div><dt>예약</dt><dd>예약 필수! · <span class="nw">아래 예약하기 버튼</span><small>스탠다드만 예약없이 방문 · 예약이 안될경우 카톡채널문의</small></dd></div>
               <div><dt>전화</dt><dd><a href="tel:050713291825">0507-1329-1825</a></dd></div>
             </dl>
             <div class="cta">
@@ -494,8 +494,8 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
             <dl class="info">
               <div><dt>주소</dt><dd>부산 부산진구 전포대로186번길 <span class="nw">19 1층</span><small>전포역 6번 출구에서 125m</small></dd></div>
               <div><dt>시간</dt><dd>수 - 일 11:00 - 20:00<small>정기휴무 <span class="nw">(매주 월요일 · 화요일)</span></small></dd></div>
-              <div><dt>주차</dt><dd>주차 지원이 불가하오니,<small>근처 유료 주차장 이용 부탁드립니다!</small></dd></div>
-              <div><dt>예약</dt><dd>예약필수 · 촬영후 결과물 <span class="nw">즉시 제공</span><small>방문 전 전화 or <span class="nw">카카오톡 문의</span></small></dd></div>
+              <div><dt>주차</dt><dd>주차 지원 불가<small>근처 유료 주차장 이용 부탁드립니다!</small></dd></div>
+              <div><dt>예약</dt><dd>시그니처 · 프로필 예약필수 · 촬영후 결과물 <span class="nw">즉시 제공</span><small>스탠다드: 방문 전 전화 or <span class="nw">카카오톡 문의</span></small></dd></div>
               <div><dt>전화</dt><dd><a href="tel:050714617911">0507-1461-7911</a></dd></div>
             </dl>
             <div class="cta">

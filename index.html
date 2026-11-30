@@ -41,11 +41,11 @@
 
 :root{
   --white:#FFFFFF;
-  --blush:#FBF4F3;      /* 화사한 바탕 띠 */
-  --line:#EFE2E0;
-  --red:#A3202C;        /* 로고 빨강 · 버튼 · 라벨 (흰 바탕 7.4:1) */
-  --rose:#E7A9A8;       /* 장식선만 */
-  --ink:#26201F;
+  --blush:#F8F2F0;      /* 부드러운 바탕 띠 */
+  --line:#ECE1DE;
+  --red:#7E5457;        /* 더스티 모브 브라운 · 버튼 · 라벨 · 가격 (흰 6.4:1 · 띠 5.8:1) · v0.1.1 빨강 #A3202C에서 교체 */
+  --rose:#D6B5B3;       /* 장식 숫자 · 선만 */
+  --ink:#2B2424;
   --soft:#665D5C;       /* 보조 글자 (흰 바탕 6.3:1) */
   --script:"RT Script","RT Sans",Georgia,sans-serif;
   --sans:"RT Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -73,10 +73,10 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .head{ text-align:center; margin-bottom:48px; }
 .head .sub{ margin-top:8px; font-weight:400; color:var(--soft); }
 
-.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.94rem; color:var(--red); background:var(--white); transition:background .2s ease, color .2s ease, transform .15s ease; }
-.btn.fill{ background:var(--red); color:#fff; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1px solid var(--red); border-radius:var(--r); font-weight:500; font-size:.92rem; letter-spacing:.02em; color:var(--red); background:var(--white); transition:background .2s ease, color .2s ease, transform .15s ease; }
+.btn.fill{ background:var(--red); border-color:var(--red); color:#fff; }
 .btn:active{ transform:scale(.98); }
-@media (hover:hover){ .btn:not(.fill):hover{ background:var(--red); color:#fff; } .btn.fill:hover{ background:#86171F; } }
+@media (hover:hover){ .btn:not(.fill):hover{ background:var(--red); color:#fff; } .btn.fill:hover{ background:#664346; border-color:#664346; } }
 
 /* 헤더 (불투명 · R-61) */
 .top{ position:sticky; top:0; z-index:50; background:var(--white); border-bottom:1px solid var(--line); }
@@ -118,11 +118,11 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .cards{ display:grid; gap:16px; }
 @media (min-width:800px){ .cards{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; } }
 .card{ padding:30px 26px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); }
-.card.main{ border-color:var(--red); }
+.card.main{ border-color:var(--rose); box-shadow:0 0 0 3px var(--blush); }
 .card .top-line{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
 .card h3{ font-weight:700; font-size:1.2rem; }
 .card h3 small{ display:block; margin-top:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; color:var(--red); }
-.card .price{ font-weight:700; font-size:1.3rem; color:var(--red); white-space:nowrap; }
+.card .price{ font-weight:600; font-size:1.25rem; color:var(--red); white-space:nowrap; }
 .card .desc{ margin-top:12px; }
 .card ul{ margin:14px 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
 .card li{ padding:9px 0; border-bottom:1px solid var(--line); font-size:.92rem; color:var(--soft); }
@@ -166,7 +166,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .map{ display:block; width:100%; height:260px; border:0; background:var(--blush); }
 
 /* 푸터 */
-.foot{ background:var(--ink); color:#EDE4E2; text-align:center; padding:60px 0 calc(110px + env(safe-area-inset-bottom)); font-size:.88rem; }
+.foot{ background:#3A3132; color:#EDE4E2; text-align:center; padding:60px 0 calc(110px + env(safe-area-inset-bottom)); font-size:.88rem; }
 @media (min-width:900px){ .foot{ padding:72px 0; } }
 .foot .brand{ justify-content:center; }
 .foot .brand img{ height:40px; }
@@ -211,8 +211,8 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         <p class="lead">공장형 사진과는 다른, 1:1 전문 보정</p>
       </div>
       <div class="choose reveal">
-        <a class="btn fill" href="https://recorded-today.com/index" target="_blank" rel="noopener">해운대 본점 예약</a>
-        <a class="btn fill" href="https://recordedtoday-s.imweb.me/index" target="_blank" rel="noopener">서면점 예약</a>
+        <a class="btn" href="https://recorded-today.com/index" target="_blank" rel="noopener">해운대 본점 예약</a>
+        <a class="btn" href="https://recordedtoday-s.imweb.me/index" target="_blank" rel="noopener">서면점 예약</a>
         <a class="btn" href="https://pf.kakao.com/_xbVDjG" target="_blank" rel="noopener">카카오톡 문의</a>
       </div>
       <div class="strip">

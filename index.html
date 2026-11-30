@@ -37,7 +37,7 @@
 </script>
 <style>
 @font-face{ font-family:"RT Script"; font-weight:400; font-display:swap; src:url("rt-allura-v01.woff2") format("woff2"); }
-@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v01.woff2") format("woff2"); }
+@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v02.woff2") format("woff2"); }
 
 :root{
   --white:#FFFFFF;
@@ -149,6 +149,28 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .ptable .na{ color:var(--soft); font-weight:400; }
 .price-note{ margin-top:22px; font-size:.9rem; color:var(--soft); text-align:center; }
 
+/* 추가 사항 · 제휴 */
+.extras{ display:grid; gap:36px; margin-top:56px; }
+@media (min-width:800px){ .extras{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px; } }
+.extras h3, .partner h3{ font-weight:700; font-size:1.15rem; }
+.extras h3 small{ margin-left:8px; font-family:var(--script); font-weight:400; font-size:1.3rem; color:var(--red); }
+.mini{ margin-top:6px; font-size:.86rem; color:var(--soft); }
+.plist{ margin:14px 0 0; padding:0; list-style:none; border-top:1px solid var(--ink); }
+.plist li{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:.94rem; }
+.plist li small{ font-size:.82rem; color:var(--soft); }
+.plist b{ font-weight:600; white-space:nowrap; }
+.partner{ margin-top:56px; padding:30px 26px; background:var(--blush); border-radius:var(--r); text-align:center; }
+.partner h3{ margin-top:4px; font-family:var(--script); font-weight:400; font-size:2.2rem; line-height:1.1; }
+.ptxt{ margin:10px auto 0; max-width:34em; font-size:.94rem; color:var(--soft); }
+.pgrid{ display:grid; gap:10px; margin-top:22px; }
+@media (min-width:800px){ .pgrid{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.pgrid div{ display:grid; gap:4px; padding:18px 14px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+.pgrid .ours{ border-color:var(--rose); }
+.pgrid b{ font-weight:700; }
+.pgrid span{ font-size:.92rem; }
+.pgrid small{ font-size:.8rem; color:var(--soft); }
+.partner .mini{ margin-top:16px; }
+
 /* 지점 */
 .branches{ display:grid; gap:24px; }
 @media (min-width:960px){ .branches{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } }
@@ -244,6 +266,9 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
           <div class="top-line"><h3>시그니처 증명사진<small>Signature ID Photo</small></h3><span class="price">50,000원</span></div>
           <p class="desc">작가와 함께 1:1보정이 들어간 증명사진.</p>
           <ul>
+            <li>피부 + 비대칭 + 얼굴 윤곽 + 헤어 보정</li>
+            <li>립/눈썹 등 메이크업 보정 + <span class="nw">자연스러운 볼터치 포함</span></li>
+            <li>보정 끝나는 즉시 결과물 제공</li>
             <li>출력물: 증명사진 사이즈 8장, 포토카드 2장, 5x7인치 <span class="nw">포스터 1장</span></li>
             <li>파일: 증명사이즈, 시그니처 파일, 5x7인치 <span class="nw">사이즈 제공</span></li>
           </ul>
@@ -252,7 +277,10 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         </article>
         <article class="card reveal">
           <div class="top-line"><h3>스탠다드 증명사진<small>Standard</small></h3><span class="price">30,000원</span></div>
+          <p class="desc">예약 없이 방문 가능하며, 1:1보정이 불가합니다. <span class="nw">(작가 임의 보정)</span></p>
           <ul>
+            <li>기본 피부 보정 + 얼굴 비대칭 정리</li>
+            <li>헤어, 윤곽, 메이크업 보정 제외</li>
             <li>해운대 본점: 증명사진 당일출력 · 스탠다드만 예약없이 방문해주세용</li>
             <li>서면점: 방문 전 전화 or 카카오톡 문의</li>
           </ul>
@@ -277,13 +305,13 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
         <article class="card reveal">
           <div class="top-line"><h3>프로필 1<small>Profile</small></h3><span class="price">60,000원</span></div>
           <p class="desc">포즈가 들어간 정면 또는 측면 소장용 사진.</p>
-          <ul><li>5inch X 7inch 베이직 포스터 제공</li><li>5inch X 7inch 시그니처 포스터 제공</li><li>증명류로 변경 불가.</li></ul>
+          <ul><li>1:1 맞춤 포즈 디렉팅과 보정</li><li>5inch X 7inch 베이직 포스터 제공</li><li>5inch X 7inch 시그니처 포스터 제공</li><li>증명류로 변경 불가.</li></ul>
           <p class="use">포트폴리오, 사원증 등 · 개인소장용</p>
         </article>
         <article class="card reveal">
           <div class="top-line"><h3>프로필 2<small>Profile</small></h3><span class="price">60,000원</span></div>
           <p class="desc">전신 혹은 다양한 컨셉의 <span class="nw">프로필 사진.</span></p>
-          <ul><li>5inch X 7inch 베이직 포스터 제공</li><li>5inch X 7inch 시그니처 포스터 제공</li><li>증명류로 변경 불가.</li></ul>
+          <ul><li>1:1 맞춤 포즈 디렉팅과 보정</li><li>5inch X 7inch 베이직 포스터 제공</li><li>5inch X 7inch 시그니처 포스터 제공</li><li>증명류로 변경 불가.</li></ul>
           <p class="use">배우프로필, 전문직 등 · 개인소장용</p>
         </article>
       </div>
@@ -320,11 +348,45 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
             <tr><th scope="row">프로필 1 · 프로필 2</th><td class="num">60,000원</td><td class="num">60,000원</td></tr>
             <tr><th scope="row">반려동물 촬영</th><td class="num">50,000원</td><td class="num na">—</td></tr>
             <tr><th scope="row">단체 촬영</th><td class="num na">홈페이지 가격안내 참조</td><td class="num">25,000원 <small>1인당 · 1컷 추가당 1인당 5,000원</small></td></tr>
-            <tr><th scope="row">셀프 촬영</th><td class="num na">홈페이지 가격안내 참조</td><td class="num">40,000원 <small>2인 기준 · 촬영 15분 · 셀렉 10분</small></td></tr>
+            <tr><th scope="row">셀프 촬영</th><td class="num na">홈페이지 가격안내 참조</td><td class="num">40,000원 <small>2인 기준 · <span class="nw">촬영 15분 · 셀렉 10분</span></small></td></tr>
           </tbody>
         </table>
       </div>
       <p class="price-note reveal">각 지점 네이버 플레이스 · 홈페이지 가격안내 기준이에요. 셀프 촬영은 <a href="https://www.instagram.com/self_recorded_today/" target="_blank" rel="noopener">@self_recorded_today</a>에서도 <span class="nw">볼 수 있어요.</span></p>
+      <div class="extras">
+        <div class="reveal">
+          <h3>기타 추가 사항<small>Option</small></h3>
+          <p class="mini">모든 추가 사항은 촬영전 미리 말씀 부탁드립니다.</p>
+          <ul class="plist">
+            <li><span>컬러 배경으로 촬영</span><b>5,000원</b></li>
+            <li><span>사이즈 추가 (출력물+파일)</span><b>5,000원</b></li>
+            <li><span>정장 대여 <small>(해운대점만 가능)</small></span><b>5,000원</b></li>
+            <li><span>합성 (정장, 헤어등)</span><b>10,000원</b></li>
+            <li><span>액자 (출력물 별도)</span><b>10,000원</b></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <h3>출력물 추가 안내<small>Print</small></h3>
+          <p class="mini">모든 상품은 수정본 파일을 제공해 드리고 있으며 부가세가 포함된 가격입니다.</p>
+          <ul class="plist">
+            <li><span>5inch X 7inch 이상의 사이즈</span><b>5,000원</b></li>
+            <li><span>A4 이상의 사이즈</span><b>15,000원</b></li>
+            <li><span>A3 이상의 사이즈</span><b>20,000원</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="partner reveal">
+        <p class="label k">메이크업 제휴</p>
+        <h3>Makeup Partners</h3>
+        <p class="ptxt">제휴 메이크업샵에서 메이크업을 받은 후 '오늘의 기록'에서 사진 촬영 시 아래와 같은 혜택을 받으실 수 있습니다.</p>
+        <div class="pgrid">
+          <div><b>더 포엠</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 가격 참조 또는 <span class="nw">더 포엠으로 문의)</span></small></div>
+          <div><b>가희 메이크업</b><span>헤어+메이크업 할인</span><small>(자세한 사항은 가격 참조 또는 <span class="nw">'가희 메이크업'으로 문의)</span></small></div>
+          <div class="ours"><b>오늘의 기록</b><span>증명 사이즈 추가 출력 or 키링 증정</span></div>
+        </div>
+        <p class="mini">* 위 협찬 혜택은 예약 후 방문해주신 고객님만 적용 가능합니다.</p>
+      </div>
     </div>
   </section>
 

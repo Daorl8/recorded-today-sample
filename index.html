@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#FAF1F1" />
 <link rel="icon" href="favicon.png" type="image/png" />
 <link rel="preload" href="rt-h1.webp" as="image" />
 <!-- 시안 도메인 = recorded-today-sample.lgt3232.workers.dev. 고객 인계 시 grep lgt3232 → canonical · og:url · og:image · JSON-LD 치환 -->
@@ -40,13 +40,14 @@
 @font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v03.woff2") format("woff2"); }
 
 :root{
-  --white:#FFFFFF;
-  --blush:#F8F2F0;      /* 부드러운 바탕 띠 */
-  --line:#ECE1DE;
-  --red:#7E5457;        /* 더스티 모브 브라운 · 버튼 · 라벨 · 가격 (흰 6.4:1 · 띠 5.8:1) · v0.1.1 빨강 #A3202C에서 교체 */
-  --rose:#D6B5B3;       /* 장식 숫자 · 선만 */
+  --white:#FFFFFF;      /* 카드 · 사진 액자 */
+  --bg:#FAF1F1;         /* 페이지 바탕 = 사장님 인스타 하이라이트 핑크(v0.2.1) */
+  --blush:#F3E2E2;      /* 띠 섹션 · 한 단계 진한 핑크 */
+  --line:#EBD6D6;
+  --red:#7E5457;        /* 더스티 모브 브라운 · 버튼 · 라벨 · 가격 (바탕 5.7:1 · 띠 5.1:1 · 흰 6.4:1) */
+  --rose:#E2B4B7;       /* 하트 핑크 · 장식 숫자 · 도장 테두리 · 선만(글자 X) */
   --ink:#2B2424;
-  --soft:#665D5C;       /* 보조 글자 (흰 바탕 6.3:1) */
+  --soft:#5E5352;       /* 보조 글자 (바탕 6.7:1 · 띠 5.9:1) */
   --script:"RT Script","RT Sans",Georgia,sans-serif;
   --sans:"RT Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --wrap:1160px;
@@ -54,7 +55,7 @@
 }
 *,*::before,*::after{ box-sizing:border-box; }
 html{ -webkit-text-size-adjust:100%; }
-body{ margin:0; background:var(--white); color:var(--ink); font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.8; word-break:keep-all; overflow-wrap:break-word; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:400; font-size:16px; line-height:1.8; word-break:keep-all; overflow-wrap:break-word; }
 img{ max-width:100%; height:auto; display:block; }
 a{ color:inherit; text-decoration:none; }
 h1,h2,h3,p{ margin:0; }
@@ -79,7 +80,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 @media (hover:hover){ .btn:not(.fill):hover{ background:var(--red); color:#fff; } .btn.fill:hover{ background:#664346; border-color:#664346; } }
 
 /* 헤더 (불투명 · R-61) */
-.top{ position:sticky; top:0; z-index:50; background:var(--white); border-bottom:1px solid var(--line); }
+.top{ position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line); }
 .top .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; }
 .brand{ display:flex; align-items:baseline; gap:10px; line-height:1; }
 .brand img{ height:34px; width:auto; }
@@ -107,7 +108,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .hero .lead{ margin-top:12px; color:var(--soft); }
 .choose{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
 .stack{ position:relative; width:min(100%,420px); justify-self:center; aspect-ratio:5/5.6; }
-.stack figure{ position:absolute; width:62%; margin:0; padding:10px 10px 30px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 10px 28px rgba(43,36,36,.10); }
+.stack figure{ position:absolute; width:62%; margin:0; padding:10px 10px 30px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 12px 30px rgba(176,110,116,.18); }
 .stack img{ width:100%; aspect-ratio:4/5; object-fit:cover; }
 .stack .c1{ left:0; top:8%; transform:rotate(-6deg); }
 .stack .c2{ right:0; top:0; transform:rotate(5deg); }
@@ -167,7 +168,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .plist li{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); font-size:.94rem; }
 .plist li small{ font-size:.82rem; color:var(--soft); }
 .plist b{ font-weight:600; white-space:nowrap; }
-.partner{ margin-top:56px; padding:30px 26px; background:var(--blush); border-radius:var(--r); text-align:center; }
+.partner{ margin-top:56px; padding:30px 26px; background:var(--bg); border:1px solid var(--line); border-radius:var(--r); text-align:center; }
 .partner h3{ margin-top:4px; font-family:var(--script); font-weight:400; font-size:2.2rem; line-height:1.1; }
 .ptxt{ margin:10px auto 0; max-width:34em; font-size:.94rem; color:var(--soft); }
 .pgrid{ display:grid; gap:10px; margin-top:22px; }
@@ -180,7 +181,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .partner .mini{ margin-top:16px; }
 
 /* 기록 번호 라벨 */
-.rec{ display:block; margin-bottom:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; letter-spacing:0; color:#A88486; text-transform:none; }
+.rec{ display:block; margin-bottom:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; letter-spacing:0; color:#B07F83; text-transform:none; }
 /* 선택 도우미 */
 .finder{ display:grid; gap:22px; }
 @media (min-width:900px){ .finder{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px; align-items:start; } }
@@ -237,8 +238,8 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .foot :focus-visible{ outline-color:#F3C9C9; }
 
 /* 모바일 하단 바 */
-.quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--white); border-top:1px solid var(--line); }
-.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.86rem; color:var(--red); background:var(--white); }
+.quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
+.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.86rem; color:var(--red); background:var(--bg); }
 .quick a.fill{ background:var(--red); color:#fff; }
 @media (min-width:900px){ .quick{ display:none; } }
 

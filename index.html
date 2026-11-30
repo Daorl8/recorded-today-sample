@@ -36,8 +36,8 @@
 }
 </script>
 <style>
-@font-face{ font-family:"RT Script"; font-weight:400; font-display:swap; src:url("rt-allura-v01.woff2") format("woff2"); }
-@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v02.woff2") format("woff2"); }
+@font-face{ font-family:"RT Script"; font-weight:400; font-display:swap; src:url("rt-allura-v02.woff2") format("woff2"); }
+@font-face{ font-family:"RT Sans"; font-weight:300 700; font-display:swap; src:url("rt-pretendard-v03.woff2") format("woff2"); }
 
 :root{
   --white:#FFFFFF;
@@ -94,17 +94,25 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .snav a{ flex:0 0 auto; display:flex; align-items:center; min-height:42px; padding:0 4px; }
 @media (min-width:1000px){ .snav{ display:none; } }
 
-/* 히어로 */
-.hero{ padding:40px 0 88px; text-align:center; }
-@media (min-width:900px){ .hero{ padding:64px 0 120px; } }
-.hero .script{ font-family:var(--script); font-size:clamp(1.8rem,5vw,2.6rem); line-height:1; color:var(--red); }
-.hero h1{ margin-top:14px; font-weight:700; font-size:clamp(1.7rem,4.6vw,2.8rem); line-height:1.35; letter-spacing:-.02em; }
-.hero .lead{ margin-top:14px; color:var(--soft); }
-.strip{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:40px; }
-@media (min-width:800px){ .strip{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } }
-.strip img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r); }
-.choose{ display:grid; gap:10px; margin:36px auto 0; max-width:760px; }
-@media (min-width:640px){ .choose{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+/* 히어로: 날짜 도장 + 사진 카드 겹침 (「오늘의 기록」 날짜 콘셉트 · v0.2) */
+.hero{ padding:36px 0 88px; }
+@media (min-width:900px){ .hero{ padding:72px 0 120px; } }
+.hero .wrap{ display:grid; gap:44px; align-items:center; }
+@media (min-width:900px){ .hero .wrap{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; } }
+.stamp{ display:inline-grid; gap:2px; padding:14px 18px 12px; border:1px solid var(--rose); border-radius:var(--r); background:var(--white); margin-bottom:22px; }
+.stamp-top{ font-family:var(--script); font-size:1.7rem; line-height:1; color:var(--red); }
+.stamp-date{ font-weight:600; font-size:clamp(1.6rem,5vw,2.4rem); line-height:1.1; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.stamp-date .k{ font-weight:500; font-size:.5em; letter-spacing:.06em; color:var(--soft); vertical-align:.35em; }
+.hero h1{ margin-top:12px; font-weight:700; font-size:clamp(1.7rem,4.4vw,2.7rem); line-height:1.35; letter-spacing:-.02em; }
+.hero .lead{ margin-top:12px; color:var(--soft); }
+.choose{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.stack{ position:relative; width:min(100%,420px); justify-self:center; aspect-ratio:5/5.6; }
+.stack figure{ position:absolute; width:62%; margin:0; padding:10px 10px 30px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 10px 28px rgba(43,36,36,.10); }
+.stack img{ width:100%; aspect-ratio:4/5; object-fit:cover; }
+.stack .c1{ left:0; top:8%; transform:rotate(-6deg); }
+.stack .c2{ right:0; top:0; transform:rotate(5deg); }
+.stack .c3{ left:19%; top:22%; transform:rotate(-1deg); z-index:2; }
+@media (max-width:899.98px){ .stack{ width:min(88%,360px); } }
 
 /* 약속 */
 .promise{ display:grid; gap:14px; margin:0; padding:0; list-style:none; }
@@ -171,6 +179,36 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .pgrid small{ font-size:.8rem; color:var(--soft); }
 .partner .mini{ margin-top:16px; }
 
+/* 기록 번호 라벨 */
+.rec{ display:block; margin-bottom:2px; font-family:var(--script); font-weight:400; font-size:1.3rem; letter-spacing:0; color:#A88486; text-transform:none; }
+/* 선택 도우미 */
+.finder{ display:grid; gap:22px; }
+@media (min-width:900px){ .finder{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px; align-items:start; } }
+.q{ display:grid; gap:10px; }
+.opt{ min-height:56px; padding:12px 18px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); font:inherit; font-weight:500; text-align:left; color:var(--ink); cursor:pointer; transition:border-color .2s ease, background .2s ease; }
+.opt[aria-pressed="true"]{ border-color:var(--red); background:var(--blush); color:var(--red); font-weight:600; }
+@media (hover:hover){ .opt:hover{ border-color:var(--rose); } }
+.answers{ display:grid; gap:12px; }
+.ans{ padding:26px 24px; border:1px solid var(--rose); border-radius:var(--r); background:var(--white); }
+.js .ans{ display:none; }
+.js .ans.show{ display:block; }
+.js .answers.empty::before{ content:"왼쪽에서 하나를 골라 보세요."; display:block; padding:26px 24px; border:1px dashed var(--line); border-radius:var(--r); color:var(--soft); }
+@media (max-width:899.98px){ .js .answers.empty::before{ content:"위에서 하나를 골라 보세요."; } }
+.ans-k{ font-family:var(--script); font-size:1.4rem; line-height:1; color:var(--rose); }
+.ans h3{ margin-top:6px; font-weight:700; font-size:1.2rem; }
+.ans h3 b{ margin-left:6px; color:var(--red); font-weight:600; }
+.ans p{ margin-top:8px; font-size:.94rem; }
+.ans .warn{ padding:12px 14px; background:var(--blush); border-radius:var(--r); font-size:.88rem; color:var(--soft); }
+.ans .where{ font-size:.88rem; color:var(--soft); }
+.ans .more{ display:inline-block; margin-top:12px; font-weight:600; font-size:.9rem; color:var(--red); border-bottom:1px solid currentColor; }
+/* 방문 전 체크리스트 */
+.check{ display:grid; gap:14px; margin:0; padding:0; list-style:none; counter-reset:c; }
+@media (min-width:800px){ .check{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
+.check li{ counter-increment:c; padding:26px 22px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+.check li::before{ content:counter(c,decimal-leading-zero); display:block; font-family:var(--script); font-size:1.7rem; line-height:1; color:var(--rose); }
+.check h3{ margin-top:8px; font-weight:700; font-size:1.04rem; }
+.check p{ margin-top:6px; font-size:.92rem; color:var(--soft); }
+
 /* 지점 */
 .branches{ display:grid; gap:24px; }
 @media (min-width:960px){ .branches{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; } }
@@ -217,38 +255,39 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="오늘의 기록 처음으로"><img src="rt-logo.svg" alt="오늘의 기록." width="236" height="80" /><small>recorded today</small></a>
-    <nav class="nav" aria-label="주요 메뉴"><a href="#promise">PROMISE</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#locations">LOCATIONS</a></nav>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#find">FIND</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">LOCATIONS</a></nav>
     <a class="btn fill" href="#locations">지점 선택 · 예약</a>
   </div>
-  <nav class="snav" aria-label="섹션 바로가기"><a href="#promise">PROMISE</a><a href="#id">ID PHOTO</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#locations">LOCATIONS</a></nav>
+  <nav class="snav" aria-label="섹션 바로가기"><a href="#find">FIND</a><a href="#id">ID</a><a href="#profile">PROFILE</a><a href="#price">PRICE</a><a href="#before">BEFORE</a><a href="#locations">VISIT</a></nav>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="reveal">
-        <p class="script">recorded today</p>
+      <div class="hero-txt reveal">
+        <div class="stamp" aria-label="오늘 날짜 기록">
+          <span class="stamp-top">Recorded today</span>
+          <span class="stamp-date"><span class="k">Date.</span> <time id="today" datetime="">Today</time></span>
+        </div>
         <p class="label">해운대 본점 · 서면점</p>
         <h1>소중한 순간,<br />저희와 함께 기록해보세요.</h1>
         <p class="lead">공장형 사진과는 다른, 1:1 전문 보정</p>
+        <div class="choose">
+          <a class="btn fill" href="#find">나에게 맞는 촬영 고르기</a>
+          <a class="btn" href="#locations">지점 선택 · 예약</a>
+        </div>
       </div>
-      <div class="choose reveal">
-        <a class="btn" href="https://recorded-today.com/index" target="_blank" rel="noopener">해운대 본점 예약</a>
-        <a class="btn" href="https://recordedtoday-s.imweb.me/index" target="_blank" rel="noopener">서면점 예약</a>
-        <a class="btn" href="https://pf.kakao.com/_xbVDjG" target="_blank" rel="noopener">카카오톡 문의</a>
-      </div>
-      <div class="strip">
-        <img class="reveal" src="rt-h1.webp" alt="밝은 배경에서 촬영한 프로필 사진" width="560" height="700" fetchpriority="high" />
-        <img class="reveal" src="rt-h2.webp" alt="자연스러운 표정의 프로필 사진" width="560" height="700" />
-        <img class="reveal" src="rt-h3.webp" alt="화사한 색감의 증명사진" width="560" height="700" loading="lazy" />
-        <img class="reveal" src="rt-h4.webp" alt="1:1 보정이 들어간 프로필 사진" width="560" height="700" loading="lazy" />
+      <div class="stack reveal" aria-label="오늘의 기록에서 촬영한 사진">
+        <figure class="c1"><img src="rt-h2.webp" alt="자연스러운 표정의 프로필 사진" width="560" height="700" fetchpriority="high" /></figure>
+        <figure class="c2"><img src="rt-h3.webp" alt="화사한 색감의 증명사진" width="560" height="700" /></figure>
+        <figure class="c3"><img src="rt-h1.webp" alt="밝은 배경에서 촬영한 프로필 사진" width="560" height="700" /></figure>
       </div>
     </div>
   </section>
 
   <section class="sec alt" id="promise" aria-labelledby="promise-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k">오늘의 기록은</p><h2 id="promise-h" class="h2">Promise</h2></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 01</span>오늘의 기록은</p><h2 id="promise-h" class="h2">Promise</h2></div>
       <ul class="promise">
         <li class="reveal"><span class="no">01</span><h3>즐겁고 편안한 분위기</h3><p>공장형 사진관이 아닌 만큼 즐겁고 편안한 분위기에서 작업해서 기분 좋고 완성도 높은 결과물을 받아 가실 수 있도록 노력하겠습니다!</p></li>
         <li class="reveal"><span class="no">02</span><h3>촬영이 낯설어도 괜찮아요</h3><p>사진촬영에 익숙하지 않은 분들도 최선을 다해 이쁜 표정과 자연스러운 모습을 끌어내드리고 있으니 부담 없이 <span class="nw">방문해 주세요!</span></p></li>
@@ -258,9 +297,31 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
     </div>
   </section>
 
-  <section class="sec" id="id" aria-labelledby="id-h">
+  <section class="sec" id="find" aria-labelledby="find-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k">증명사진</p><h2 id="id-h" class="h2">ID Photo</h2><p class="sub">증명사진도, 여권사진도 섬세하게 보정해드립니다.</p></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 02</span>어떤 촬영이 맞을까요?</p><h2 id="find-h" class="h2">Find your shot</h2></div>
+      <div class="finder reveal">
+        <div class="q" role="group" aria-label="촬영 목적 고르기">
+          <button type="button" class="opt" data-for="r-std" aria-pressed="false">예약 없이 바로 찍고 싶어요</button>
+          <button type="button" class="opt" data-for="r-sig" aria-pressed="false">보정까지 작가와 꼼꼼하게</button>
+          <button type="button" class="opt" data-for="r-pro" aria-pressed="false">포즈 있는 소장용 · 포트폴리오</button>
+          <button type="button" class="opt" data-for="r-pet" aria-pressed="false">반려동물과 함께</button>
+          <button type="button" class="opt" data-for="r-grp" aria-pressed="false">친구 · 커플과 함께</button>
+        </div>
+        <div class="answers" aria-live="polite">
+          <article class="ans" id="r-std"><p class="ans-k">추천</p><h3>스탠다드 증명사진 <b>30,000원</b></h3><p>예약 없이 방문 가능하며, 1:1보정이 불가합니다. (작가 임의 보정)</p><p class="warn">스탠다드 증명사진(30,000원)은 예약 없이 방문해주셔야 합니다. 예약 후 방문하실 경우, 자동으로 시그니처 증명사진(50,000원)으로 작업되며, 현장에서 상품 변경 및 취소는 불가능한 점 안내드립니다.</p><p class="where">해운대 본점: 예약없이 방문 · 서면점: 방문 전 전화 or 카카오톡 문의</p><a class="more" href="#id">증명사진 자세히</a></article>
+          <article class="ans" id="r-sig"><p class="ans-k">추천</p><h3>시그니처 증명사진 <b>50,000원</b></h3><p>작가와 함께 1:1보정이 들어간 증명사진.</p><p class="where">100% 예약제 · 두 지점 모두 · 보정 끝나는 즉시 결과물 제공</p><a class="more" href="#id">증명사진 자세히</a></article>
+          <article class="ans" id="r-pro"><p class="ans-k">추천</p><h3>프로필 <b>60,000원</b></h3><p>정면이 아닌, 포즈가 들어간 전문적 사진.</p><p class="where">두 지점 모두 · 구성품은 시그니처와 동일.</p><a class="more" href="#profile">프로필 자세히</a></article>
+          <article class="ans" id="r-pet"><p class="ans-k">추천</p><h3>반려동물 촬영 <b>50,000원</b></h3><p>세상에서 하나뿐인 소중한 반려동물 사진.</p><p class="where">해운대 본점 · 1컷 셀렉 제공 · A컷 나올때까지 촬영</p><a class="more" href="#profile">반려동물 촬영 자세히</a></article>
+          <article class="ans" id="r-grp"><p class="ans-k">추천</p><h3>단체 · 셀프 촬영</h3><p>작가가 촬영해주는 2인 이상의 단체사진, 또는 화면을 보고 리모컨으로 직접 촬영하는 셀프 사진.</p><p class="where">2인이상 커플 사진 촬영 ► 1타임 예약 · 단체사진은 당일 수령이 불가합니다. (약 일주일 소요)</p><a class="more" href="#price">지점별 가격 보기</a></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="id" aria-labelledby="id-h">
+    <div class="wrap">
+      <div class="head reveal"><p class="label k"><span class="rec">Record 03</span>증명사진</p><h2 id="id-h" class="h2">ID Photo</h2><p class="sub">증명사진도, 여권사진도 섬세하게 보정해드립니다.</p></div>
       <div class="cards">
         <article class="card main reveal">
           <div class="top-line"><h3>시그니처 증명사진<small>Signature ID Photo</small></h3><span class="price">50,000원</span></div>
@@ -298,9 +359,9 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
     </div>
   </section>
 
-  <section class="sec alt" id="profile" aria-labelledby="profile-h">
+  <section class="sec" id="profile" aria-labelledby="profile-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k">프로필 · 반려동물</p><h2 id="profile-h" class="h2">Profile</h2></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 04</span>프로필 · 반려동물</p><h2 id="profile-h" class="h2">Profile</h2></div>
       <div class="cards">
         <article class="card reveal">
           <div class="top-line"><h3>프로필 1<small>Profile</small></h3><span class="price">60,000원</span></div>
@@ -336,9 +397,9 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
     </div>
   </section>
 
-  <section class="sec" id="price" aria-labelledby="price-h">
+  <section class="sec alt" id="price" aria-labelledby="price-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k">지점별 가격</p><h2 id="price-h" class="h2">Price</h2></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 05</span>지점별 가격</p><h2 id="price-h" class="h2">Price</h2></div>
       <div class="table-wrap reveal">
         <table class="ptable">
           <thead><tr><th scope="col">촬영</th><th scope="col" class="num">해운대 본점</th><th scope="col" class="num">서면점</th></tr></thead>
@@ -390,9 +451,23 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
     </div>
   </section>
 
+  <section class="sec" id="before" aria-labelledby="before-h">
+    <div class="wrap">
+      <div class="head reveal"><p class="label k"><span class="rec">Record 06</span>방문 전 꼭 확인해 주세요</p><h2 id="before-h" class="h2">Before you come</h2><p class="sub">해운대 본점 예약 필독사항 기준이에요.</p></div>
+      <ol class="check">
+        <li class="reveal"><h3>10분 전 도착</h3><p>예약 시간 10분전 입장이 가능합니다. 너무 일찍 오셔도 촬영이 불가하니, <span class="nw">시간 맞춰 방문</span> 부탁드리겠습니다.</p></li>
+        <li class="reveal"><h3>헤어 · 메이크업</h3><p>사진은 머릿발! 헤어가 잘 되어 있으면 사진이 보다 예쁘게 나옵니다. 사진은 준비한 만큼 나오니, 중요한 사진일수록 <span class="nw">드라이 혹은 메이크업</span> 추천드려요</p></li>
+        <li class="reveal"><h3>1타임 = 1개의 사진</h3><p>신분증, 여권 따로 촬영 ► 2타임 예약 · 일행과 함께 증명사진 촬영 ► 인원 수 만큼 예약 · 2인이상 커플 사진 촬영 ► 1타임 예약</p></li>
+        <li class="reveal"><h3>지각하면</h3><p>10분 이상 지각 시 1:1보정이 불가합니다. (당일 수령이 불가할 수도 있습니다.) 15분 이상 지각 시 사전 통지 없이 노쇼 처리 되며, 예약금은 환불이 불가합니다.</p></li>
+        <li class="reveal"><h3>예약 변경 · 취소</h3><p>당일 예약 변경과 취소는 절대 불가합니다. (예약금 환불 불가) 전날 영업시간내로 가능하니 연락부탁드립니다.</p></li>
+        <li class="reveal"><h3>파일은 한 달 보관</h3><p>촬영하신 모든 파일은 한 달 보관 후 삭제됩니다. 꼭 촬영 후 파일 받으셨는지 확인 부탁드립니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="sec alt" id="locations" aria-labelledby="loc-h">
     <div class="wrap">
-      <div class="head reveal"><p class="label k">지점 · 오시는 길</p><h2 id="loc-h" class="h2">Locations</h2></div>
+      <div class="head reveal"><p class="label k"><span class="rec">Record 07</span>지점 · 오시는 길</p><h2 id="loc-h" class="h2">Locations</h2></div>
       <div class="branches">
         <article class="branch reveal">
           <div class="in-pad">
@@ -400,6 +475,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
             <dl class="info">
               <div><dt>주소</dt><dd>부산 해운대구 구남로 5 <span class="nw">화이트듀빌딩 5층</span><small>해운대역 3번출구로 나오시면 바로 보이는 해성약국 바로 옆 화이트듀 빌딩 5층입니다!! 1층 고더커피 옆 입구로 들어오셔서 엘리베이터 이용바랍니다.</small></dd></div>
               <div><dt>시간</dt><dd>매일 11:00 - 20:00<small>12:20 - 13:20 휴게시간</small></dd></div>
+              <div><dt>주차</dt><dd>현대주차장: 해운대구 구남로18번길 8<small>[ 50,000원 이상 결제 시 주차지원이되며, 최대 1시간 지원가능합니다]</small></dd></div>
               <div><dt>예약</dt><dd>홈페이지로 예약 필수!<small>스탠다드만 예약없이 방문 · 예약이 안될경우 카톡채널문의</small></dd></div>
               <div><dt>전화</dt><dd><a href="tel:050713291825">0507-1329-1825</a></dd></div>
             </dl>
@@ -417,6 +493,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
             <dl class="info">
               <div><dt>주소</dt><dd>부산 부산진구 전포대로186번길 <span class="nw">19 1층</span><small>전포역 6번 출구에서 125m</small></dd></div>
               <div><dt>시간</dt><dd>수 - 일 11:00 - 20:00<small>정기휴무 <span class="nw">(매주 월요일 · 화요일)</span></small></dd></div>
+              <div><dt>주차</dt><dd>주차 지원이 불가하오니,<small>근처 유료 주차장 이용 부탁드립니다!</small></dd></div>
               <div><dt>예약</dt><dd>예약필수 · 촬영후 결과물 <span class="nw">즉시 제공</span><small>방문 전 전화 or <span class="nw">카카오톡 문의</span></small></dd></div>
               <div><dt>전화</dt><dd><a href="tel:050714617911">0507-1461-7911</a></dd></div>
             </dl>
@@ -452,6 +529,18 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 
 <script>
 (function(){
+  /* 오늘 날짜 도장 (서울 기준) */
+  (function(){ var el=document.getElementById('today'); if(!el) return;
+    try{ var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');
+      el.textContent=p[0]+'.'+p[1]+'.'+p[2]; el.setAttribute('datetime',p.join('-')); }catch(e){} })();
+  /* 촬영 고르기 */
+  (function(){ var opts=[].slice.call(document.querySelectorAll('.opt')), box=document.querySelector('.answers'); if(!opts.length||!box) return;
+    box.classList.add('empty');
+    opts.forEach(function(b){ b.addEventListener('click',function(){
+      opts.forEach(function(o){ o.setAttribute('aria-pressed', o===b?'true':'false'); });
+      [].forEach.call(box.querySelectorAll('.ans'),function(a){ a.classList.toggle('show', a.id===b.getAttribute('data-for')); });
+      box.classList.remove('empty');
+    }); }); })();
   function show(el){
     if(el._wait) return;
     var imgs=el.tagName==='IMG'?[el]:[].slice.call(el.querySelectorAll('img'));

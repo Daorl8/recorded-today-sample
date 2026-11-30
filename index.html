@@ -76,10 +76,10 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 .head{ text-align:center; margin-bottom:48px; }
 .head .sub{ margin-top:8px; font-weight:400; color:var(--soft); }
 
-.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1px solid var(--red); border-radius:var(--r); font-weight:500; font-size:.92rem; letter-spacing:.02em; color:var(--red); background:var(--white); transition:background .2s ease, color .2s ease, transform .15s ease; }
-.btn.fill{ background:var(--pink); border-color:var(--red); color:var(--red); font-weight:600; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border:1px solid var(--red); border-radius:var(--r); font-weight:500; font-size:.92rem; letter-spacing:.02em; color:var(--red); background:transparent; transition:background .2s ease, color .2s ease, transform .15s ease; }
+.btn.fill{ background:transparent; border-color:var(--red); color:var(--red); font-weight:600; }
 .btn:active{ transform:scale(.98); }
-@media (hover:hover){ .btn:not(.fill):hover{ background:var(--pink); } .btn.fill:hover{ background:var(--pink-2); } }
+@media (hover:hover){ .btn:hover{ box-shadow:inset 0 0 0 1px var(--red); } }
 
 /* 헤더 (불투명 · R-61) */
 .top{ position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid var(--line); }
@@ -102,7 +102,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 @media (min-width:900px){ .hero{ padding:72px 0 120px; } }
 .hero .wrap{ display:grid; gap:44px; align-items:center; }
 @media (min-width:900px){ .hero .wrap{ grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:64px; } }
-.stamp{ display:inline-grid; gap:2px; padding:14px 18px 12px; border:1px solid var(--red); border-radius:var(--r); background:var(--pink); margin-bottom:22px; }
+.stamp{ display:inline-grid; gap:2px; padding:0; border:0; background:none; margin-bottom:22px; }
 .stamp-top{ font-family:var(--script); font-size:1.7rem; line-height:1; color:var(--red); }
 .stamp-date{ font-weight:600; font-size:clamp(1.6rem,5vw,2.4rem); line-height:1.1; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
 .stamp-date .k{ font-weight:500; font-size:.5em; letter-spacing:.06em; color:var(--soft); vertical-align:.35em; }
@@ -189,7 +189,7 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 @media (min-width:900px){ .finder{ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px; align-items:start; } }
 .q{ display:grid; gap:10px; }
 .opt{ min-height:56px; padding:12px 18px; border:1px solid var(--line); border-radius:var(--r); background:var(--white); font:inherit; font-weight:500; text-align:left; color:var(--ink); cursor:pointer; transition:border-color .2s ease, background .2s ease; }
-.opt[aria-pressed="true"]{ border-color:var(--red); background:var(--pink); color:var(--red); font-weight:600; }
+.opt[aria-pressed="true"]{ border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); color:var(--red); font-weight:600; }
 @media (hover:hover){ .opt:hover{ border-color:var(--rose); } }
 .answers{ display:grid; gap:12px; }
 .ans{ padding:26px 24px; border:1px solid var(--red); border-radius:var(--r); background:var(--white); }
@@ -241,8 +241,8 @@ section[id]{ scroll-margin-top:118px; }                       /* R-60 */
 
 /* 모바일 하단 바 */
 .quick{ position:fixed; left:0; right:0; bottom:0; z-index:60; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
-.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.86rem; color:var(--red); background:var(--bg); }
-.quick a.fill{ background:var(--pink); color:var(--red); font-weight:600; }
+.quick a{ display:flex; align-items:center; justify-content:center; min-height:48px; border:1px solid var(--red); border-radius:var(--r); font-weight:600; font-size:.86rem; color:var(--red); background:transparent; }
+.quick a.fill{ background:transparent; color:var(--red); font-weight:600; }
 @media (min-width:900px){ .quick{ display:none; } }
 
 /* 나타나기 (is-in · R-57) */
